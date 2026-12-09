@@ -2,8 +2,6 @@
 
 Gas sponsorship infrastructure for QMS. Application developers fund an application once, set limits, and activate sponsorship. Their users then run permitted actions without holding QMS for gas, while smart contracts enforce every sponsorship limit.
 
-Built with [Arc Studio](https://studio.arc.io)
-
 **Activate once. Run gasless afterwards.**
 
 ## What it does
