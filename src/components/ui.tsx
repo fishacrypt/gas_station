@@ -8,14 +8,14 @@ import { shortAddr, shortHash } from '@/lib/format'
 import type { TxState } from '@/hooks/useSponsorTx'
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={clsx('glass rounded-xl p-5 sm:p-6', className)}>{children}</section>
+  return <section className={clsx('glass paper-card rounded-xl p-5 sm:p-6', className)}>{children}</section>
 }
 
 export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        {eyebrow && <p className="label mb-2 text-lime">{eyebrow}</p>}
+        {eyebrow && <p className="label section-scribble mb-2 text-lime">{eyebrow}</p>}
         <h2 className="font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{title}</h2>
       </div>
       {children}
@@ -25,7 +25,7 @@ export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; t
 
 export function Stat({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: 'lime' | 'volt' }) {
   return (
-    <div className="rounded-lg border border-line bg-ink/60 p-4">
+    <div className="stat-paper rounded-lg border border-line bg-ink/60 p-4">
       <p className="label">{label}</p>
       <p className={clsx('mt-2 font-display text-2xl font-semibold tabular-nums tracking-tight', tone === 'lime' && 'text-lime', tone === 'volt' && 'text-volt')}>
         {value}
@@ -122,5 +122,5 @@ export function TxStatus({ state }: { state: TxState }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-mute text-pretty">{children}</div>
+  return <div className="empty-paper rounded-lg border border-dashed border-line p-8 text-center text-sm text-mute text-pretty">{children}</div>
 }
