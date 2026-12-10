@@ -42,7 +42,7 @@ function StatusPills() {
 
 export default function Layout() {
   return (
-    <div className="app-frame relative min-h-dvh">
+    <div className="app-frame relative flex min-h-dvh flex-col">
       <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[640px]" aria-hidden />
       <header className="app-header sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 py-3 sm:px-6">
@@ -90,7 +90,7 @@ export default function Layout() {
           ))}
         </nav>
       </header>
-      <main className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <main className="relative mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <Outlet />
       </main>
       <footer className="relative border-t border-line px-4 py-5 sm:px-6">
