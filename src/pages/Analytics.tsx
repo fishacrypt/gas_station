@@ -33,7 +33,7 @@ export default function Analytics() {
   const sponsored = s ? (s.byStatus.INCLUDED ?? 0) + (s.byStatus.FINALIZED ?? 0) : null
 
   return (
-    <div className="space-y-10">
+    <div className="page-shell page-analytics space-y-10">
       <SectionTitle eyebrow="Analytics" title="Spending, quotas and outcomes">
         <input className="input !w-44 font-mono" inputMode="numeric" placeholder="All apps (ID)" value={appId} onChange={(e) => setAppId(e.target.value.replace(/\D/g, ''))} aria-label="Filter by application ID" />
       </SectionTitle>
