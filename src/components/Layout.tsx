@@ -44,15 +44,15 @@ function StatusPills() {
 
 export default function Layout() {
   return (
-    <div className="relative min-h-dvh">
+    <div className="app-frame relative min-h-dvh">
       <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[640px]" aria-hidden />
-      <header className="sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-xl">
+      <header className="app-header sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <NavLink to="/" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-lime text-ink shadow-glow">
+          <NavLink to="/" className="brand-mark flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-sm border border-blue-900/10 bg-lime text-white shadow-[3px_3px_0_rgba(36,35,31,.16)]">
               <Fuel className="h-4 w-4" strokeWidth={2.5} />
             </span>
-            <span className="font-display text-base font-semibold tracking-tight">
+            <span className="font-display text-base font-bold tracking-tight">
               QMS <span className="text-lime">Gas Station</span>
             </span>
           </NavLink>
