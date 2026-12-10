@@ -23,7 +23,7 @@ export default function Overview() {
   const na = !contractsConfigured
 
   return (
-    <div className="space-y-16">
+    <div className="page-shell page-overview space-y-16">
       <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <Badge tone="volt">QMS Testnet · Gas sponsorship infrastructure</Badge>
