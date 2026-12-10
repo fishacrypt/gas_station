@@ -38,7 +38,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
 
 export default function Docs() {
   return (
-    <div className="space-y-8">
+    <div className="page-shell page-docs space-y-8">
       <SectionTitle eyebrow="Documentation" title="Architecture and security in brief" />
       <Notice>Full documents live in the repository under <span className="font-mono">docs/</span>: architecture, security, integration, API and deployment.</Notice>
       <div className="grid gap-6 lg:grid-cols-2">

@@ -11,7 +11,7 @@ export default function Applications() {
     return <Notice tone="warn" title="Contracts not configured">The applications list is read from the SponsorRegistry. Set the VITE_*_ADDRESS variables first.</Notice>
   }
   return (
-    <div className="space-y-6">
+    <div className="page-shell page-applications space-y-6">
       <SectionTitle eyebrow="Registry" title="Applications">
         <Badge tone="mute">{count} registered</Badge>
       </SectionTitle>

@@ -4,24 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#080A08',
-        surface: '#171B18',
-        raised: '#1E231F',
-        lime: { DEFAULT: '#B8FF36', dim: '#8FCC24' },
-        volt: '#E7FF54',
-        paper: '#F4F5F0',
-        mute: '#858D85',
-        line: 'rgba(244,245,240,0.08)',
-        danger: '#FF5C5C',
+        ink: '#f4f0e7',
+        surface: '#eee9df',
+        raised: '#fffdf7',
+        lime: { DEFAULT: '#2855d9', dim: '#1739a4' },
+        volt: '#e9bd5d',
+        paper: '#20211f',
+        mute: '#77766f',
+        line: 'rgba(32,33,31,0.15)',
+        danger: '#b53d36',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],
         sans: ['"DM Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'Menlo', 'monospace'],
+        mono: ['"DM Mono"', 'Menlo', 'monospace'],
       },
-      boxShadow: {
-        glow: '0 0 32px -8px rgba(184,255,54,0.45)',
-      },
+      boxShadow: { glow: '3px 3px 0 rgba(32,33,31,0.14)' },
       keyframes: {
         pulseDot: { '0%,100%': { opacity: '1' }, '50%': { opacity: '0.35' } },
         dash: { to: { strokeDashoffset: '-24' } },

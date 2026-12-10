@@ -8,14 +8,14 @@ import { shortAddr, shortHash } from '@/lib/format'
 import type { TxState } from '@/hooks/useSponsorTx'
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={clsx('glass rounded-xl p-5 sm:p-6', className)}>{children}</section>
+  return <section className={clsx('glass paper-card rounded-xl p-5 sm:p-6 transition-shadow duration-200 hover:shadow-[7px_8px_0_rgba(36,35,31,.09),0_20px_46px_rgba(55,48,34,.07)]', className)}>{children}</section>
 }
 
 export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="page-heading mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
-        {eyebrow && <p className="label mb-2 text-lime">{eyebrow}</p>}
+        {eyebrow && <p className="label section-scribble mb-2">{eyebrow}</p>}
         <h2 className="font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{title}</h2>
       </div>
       {children}
@@ -25,7 +25,7 @@ export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; t
 
 export function Stat({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: 'lime' | 'volt' }) {
   return (
-    <div className="rounded-lg border border-line bg-ink/60 p-4">
+    <div className="stat-paper rounded-lg border border-line bg-ink/60 p-4">
       <p className="label">{label}</p>
       <p className={clsx('mt-2 font-display text-2xl font-semibold tabular-nums tracking-tight', tone === 'lime' && 'text-lime', tone === 'volt' && 'text-volt')}>
         {value}
@@ -62,10 +62,10 @@ export function Badge({ children, tone = 'lime' }: { children: ReactNode; tone?:
 export function Notice({ tone = 'info', title, children }: { tone?: 'info' | 'warn' | 'error'; title?: string; children: ReactNode }) {
   const Icon = tone === 'info' ? Info : AlertTriangle
   return (
-    <div className={clsx('flex gap-3 rounded-lg border p-4 text-sm', tone === 'info' && 'border-line bg-surface/60 text-mute', tone === 'warn' && 'border-volt/30 bg-volt/5 text-paper/90', tone === 'error' && 'border-danger/40 bg-danger/5 text-paper/90')}>
+    <div className={clsx('flex gap-3 rounded-sm border p-4 text-sm shadow-[2px_3px_0_rgba(36,35,31,.04)]', tone === 'info' && 'border-line bg-[#fffdf7]/80 text-mute', tone === 'warn' && 'border-volt/30 bg-[#e9bd5d]/15 text-[#6e501c]', tone === 'error' && 'border-danger/40 bg-[#b53d36]/5 text-[#8f302b]')}>
       <Icon className={clsx('mt-0.5 h-4 w-4 shrink-0', tone === 'info' ? 'text-mute' : tone === 'warn' ? 'text-volt' : 'text-danger')} />
       <div>
-        {title && <p className="mb-0.5 font-semibold text-paper">{title}</p>}
+        {title && <p className="mb-0.5 font-semibold text-ink">{title}</p>}
         <div className="text-pretty">{children}</div>
       </div>
     </div>
@@ -84,7 +84,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 
 export function AddressLink({ address }: { address: string }) {
   return (
-    <a href={explorerAddressUrl(QMS_EXPLORER_URL, address)} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-paper/80 hover:text-lime">
+    <a href={explorerAddressUrl(QMS_EXPLORER_URL, address)} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-ink/75 hover:text-lime">
       {shortAddr(address)}
     </a>
   )
@@ -122,5 +122,5 @@ export function TxStatus({ state }: { state: TxState }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-mute text-pretty">{children}</div>
+  return <div className="empty-paper rounded-sm border border-dashed border-line p-8 text-center text-sm text-mute text-pretty shadow-[2px_3px_0_rgba(36,35,31,.04)]">{children}</div>
 }
