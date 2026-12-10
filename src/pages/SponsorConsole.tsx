@@ -117,7 +117,13 @@ export default function SponsorConsole() {
                 <Usage label="Tx today" used={app.data.today.appTx} limit={app.data.policy.dailyTxQuota} />
                 <Usage label="Gas units today" used={app.data.today.gasUnits} limit={app.data.policy.dailyGasQuota} />
               </div>
-              {!app.data.relayer.authorized && <div className="mt-4"><Notice tone="warn" title="Relayer not authorized">Authorize relayer {app.data.relayer.address} below, or no request will be submitted.</Notice></div>}
+              {!app.data.relayer.authorized && (
+                <div role="alert" className="mt-5 rounded-lg border-2 border-danger bg-danger/10 p-4 shadow-[3px_4px_0_rgba(181,61,54,.12)]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-danger">Relayer not authorized</p>
+                  <p className="mt-1 text-sm font-medium text-ink">Sponsored requests are blocked until you authorize this relayer.</p>
+                  <p className="mt-2 text-xs text-ink/75">Authorize relayer <span className="break-all font-mono">{app.data.relayer.address}</span> in the Access Control section below.</p>
+                </div>
+              )}
               {!isSponsor && address && <div className="mt-4"><Notice tone="warn">Connected wallet is not this application's sponsor. Management transactions will revert.</Notice></div>}
             </Card>
           )}
