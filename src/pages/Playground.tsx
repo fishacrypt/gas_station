@@ -116,7 +116,7 @@ export default function Playground() {
 
   if (!contractsConfigured || !counter) {
     return (
-      <div className="space-y-6">
+      <div className="page-shell page-playground space-y-6">
         <SectionTitle eyebrow="Gasless Playground" title="Counter demo" />
         <Notice tone="warn" title="Not configured">The playground needs the deployed protocol contracts and the example counter (VITE_GASLESS_COUNTER_ADDRESS). Nothing is simulated while they are missing.</Notice>
       </div>
