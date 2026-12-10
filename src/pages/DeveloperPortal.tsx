@@ -78,7 +78,7 @@ export default function DeveloperPortal() {
     ['GaslessCounter (example)', contracts.counter],
   ]
   return (
-    <div className="space-y-12">
+    <div className="page-shell page-developerportal space-y-12">
       <SectionTitle eyebrow="Developer Portal" title="Integrate gasless in an afternoon" />
 
       <div className="grid gap-6 lg:grid-cols-2">
