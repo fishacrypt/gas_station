@@ -145,3 +145,77 @@ main .text-lime\/80 { color: var(--blue) !important; }
   main { padding-top: 2rem !important; }
   header nav[aria-label="Primary mobile"] { background: rgba(244,240,231,.96); }
 }
+
+
+/* QMS Gas Station — approved editorial system, applied consistently across every route. */
+:root {
+  --paper: #f5f1e8;
+  --paper-bright: #fffdf7;
+  --ink: #24231f;
+  --blue: #2855d9;
+  --blue-dark: #1c3fae;
+  --muted: #77746c;
+  --rule: rgba(36,35,31,.17);
+  --grid: rgba(40,85,217,.085);
+  --paper-shadow: 5px 6px 0 rgba(36,35,31,.075), 0 18px 42px rgba(55,48,34,.055);
+}
+body { background-attachment: fixed; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.page-shell { min-width: 0; animation: paper-arrive .38s ease both; }
+.page-shell > section { min-width: 0; }
+.page-shell h1, .page-shell h2, .page-shell h3 { color: var(--ink); }
+.page-shell > section + section { position: relative; }
+.page-shell > section + section::before {
+  content: ''; display: block; width: 64px; height: 2px; margin-bottom: 1.25rem;
+  background: var(--blue); opacity: .38; transform: rotate(-1.5deg);
+}
+.page-heading { position: relative; padding-bottom: 1.15rem; border-bottom: 1px solid var(--rule); }
+.page-heading::after {
+  content: ''; position: absolute; left: 0; bottom: -2px; width: 74px; height: 3px;
+  background: var(--blue); transform: rotate(-.8deg);
+}
+.page-heading h2 { max-width: 26ch; line-height: 1.06; }
+.page-heading .label { color: var(--blue); }
+.glass, .paper-card { box-shadow: var(--paper-shadow); }
+.paper-card { isolation: isolate; }
+.paper-card > * { position: relative; z-index: 1; }
+.stat-paper { min-height: 112px; border: 1px solid var(--rule) !important; box-shadow: 2px 3px 0 rgba(36,35,31,.055); }
+.stat-paper .label { color: #77746c; }
+.input { border-radius: 3px 5px 3px 4px; box-shadow: 2px 2px 0 rgba(36,35,31,.045); }
+.input:focus { box-shadow: 0 0 0 3px rgba(40,85,217,.12); }
+.btn-primary, .btn-ghost { border-radius: 3px 5px 3px 4px; letter-spacing: -.01em; }
+.btn-primary { font-weight: 700; }
+.btn-ghost { background: rgba(255,253,247,.55); }
+main table { border-collapse: separate; border-spacing: 0; }
+main table thead th { color: #77746c !important; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+main table tbody td { border-color: rgba(36,35,31,.1) !important; }
+main pre { max-width: 100%; border-radius: 3px 7px 4px 6px !important; }
+main code { overflow-wrap: anywhere; }
+main .overflow-x-auto { scrollbar-color: rgba(40,85,217,.35) transparent; scrollbar-width: thin; }
+header { background: rgba(245,241,232,.94) !important; backdrop-filter: blur(14px); }
+header nav a { white-space: nowrap; }
+header nav[aria-label="Primary mobile"] { scrollbar-width: none; }
+header nav[aria-label="Primary mobile"]::-webkit-scrollbar { display: none; }
+footer { background: rgba(255,253,247,.34); }
+.section-scribble { color: var(--blue) !important; }
+.paper-illustration { border: 1px solid rgba(36,35,31,.2); box-shadow: 7px 8px 0 rgba(36,35,31,.075), 0 18px 42px rgba(55,48,34,.055); }
+@media (max-width: 1023px) {
+  main { padding-top: 2rem !important; }
+  .page-shell { gap: 2rem; }
+  .page-heading { align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  body { background-size: 22px 22px; }
+  main { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .page-heading { gap: .75rem; }
+  .page-heading h2 { font-size: 1.75rem; }
+  .paper-card::before { width: 42px; left: 16px; }
+  .stat-paper { min-height: 96px; padding: .85rem !important; }
+  .stat-paper > p:nth-child(2) { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .btn { max-width: 100%; white-space: normal; text-align: center; }
+  main table { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-shell { animation: none; }
+}
