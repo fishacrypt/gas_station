@@ -3,7 +3,6 @@ import { ConnectKitButton } from 'connectkit'
 import { Fuel, Wallet } from 'lucide-react'
 import clsx from 'clsx'
 import { useHealth, useRpcStatus } from '@/hooks/useRelayer'
-import { QMS_CHAIN_ID, contractsConfigured } from '@/lib/env'
 import { shortAddr } from '@/lib/format'
 import { Notice } from './ui'
 
@@ -27,8 +26,7 @@ function StatusPills() {
   const relayerOk = health.data?.status === 'ok'
   const relayerDegraded = health.data?.status === 'degraded'
   return (
-    <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-mute lg:flex">
-      <span className="flex items-center gap-1.5 rounded border border-line px-2 py-1 text-lime">QMS Testnet · {QMS_CHAIN_ID}</span>
+    <div className="flex flex-wrap items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-wider text-mute">
       <span className="flex items-center gap-1.5 rounded border border-line px-2 py-1" title={rpc.blockNumber !== null ? `Block ${rpc.blockNumber}` : 'RPC unreachable'}>
         <Dot ok={rpc.connected} pending={rpc.loading} /> RPC
       </span>
@@ -47,16 +45,16 @@ export default function Layout() {
     <div className="app-frame relative min-h-dvh">
       <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[640px]" aria-hidden />
       <header className="app-header sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 py-3 sm:px-6">
           <NavLink to="/" className="brand-mark flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-sm border border-blue-900/10 bg-lime text-white shadow-[3px_3px_0_rgba(36,35,31,.16)]">
               <Fuel className="h-4 w-4" strokeWidth={2.5} />
             </span>
-            <span className="font-display text-base font-bold tracking-tight">
-              QMS <span className="text-lime">Gas Station</span>
+            <span className="whitespace-nowrap font-display text-base font-bold tracking-tight">
+              QMS <span className="text-lime">Gas</span>
             </span>
           </NavLink>
-          <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 overflow-x-auto xl:flex" aria-label="Primary">
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
@@ -68,11 +66,10 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <StatusPills />
+          <div className="ml-auto flex min-w-0 shrink-0 items-center justify-end">
             <ConnectKitButton.Custom>
               {({ isConnected, show, address }) => (
-                <button type="button" onClick={show} className="btn-primary !min-h-[40px] !px-4">
+                <button type="button" onClick={show} className="btn-primary !min-h-[40px] max-w-full !whitespace-nowrap !px-3 text-xs sm:!px-4 sm:text-sm">
                   <Wallet className="h-4 w-4" />
                   {isConnected && address ? shortAddr(address) : 'Connect Wallet'}
                 </button>
@@ -80,7 +77,7 @@ export default function Layout() {
             </ConnectKitButton.Custom>
           </div>
         </div>
-        <nav className="flex gap-1 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label="Primary mobile">
+        <nav className="flex min-w-0 gap-1 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label="Primary mobile">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
@@ -94,19 +91,13 @@ export default function Layout() {
         </nav>
       </header>
       <main className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-        {!contractsConfigured && (
-          <div className="mb-8">
-            <Notice tone="warn" title="Protocol contracts are not configured">
-              No QMS Gas Station contract addresses are set, so every number on this site shows as unavailable instead of being invented. Deploy the contracts, then set the
-              <span className="font-mono"> VITE_*_ADDRESS </span>
-              variables listed in <span className="font-mono">.env.example</span> and restart the dev server.
-            </Notice>
-          </div>
-        )}
         <Outlet />
       </main>
-      <footer className="relative border-t border-line py-8 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-mute">
-        QMS Gas Station · Activate once. Run gasless afterwards.
+      <footer className="relative border-t border-line px-4 py-5 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-mute">QMS Gas · Activate once. Run gasless afterwards.</p>
+          <div className="flex justify-end"><StatusPills /></div>
+        </div>
       </footer>
     </div>
   )
