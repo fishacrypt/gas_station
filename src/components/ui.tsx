@@ -84,7 +84,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 
 export function AddressLink({ address }: { address: string }) {
   return (
-    <a href={explorerAddressUrl(QMS_EXPLORER_URL, address)} target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-ink/75 hover:text-lime">
+    <a href={explorerAddressUrl(QMS_EXPLORER_URL, address)} target="_blank" rel="noopener noreferrer" className="font-mono text-xs font-semibold text-[#24231f] opacity-100 hover:text-[#2855d9]">
       {shortAddr(address)}
     </a>
   )
