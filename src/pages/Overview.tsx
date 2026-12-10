@@ -26,7 +26,6 @@ export default function Overview() {
     <div className="page-shell page-overview space-y-16">
       <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <Badge tone="volt">QMS Testnet · Gas sponsorship infrastructure</Badge>
           <h1 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-balance sm:text-6xl xl:text-7xl">
             ACTIVATE ONCE.
             <br />
