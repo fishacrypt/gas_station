@@ -56,7 +56,7 @@ export default function SponsorConsole() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="page-shell page-sponsorconsole space-y-8">
       <SectionTitle eyebrow="Sponsor Console" title="Fund once. Set the rules. Activate." />
       {!address && <Notice tone="warn" title="Connect your sponsor wallet">Registering, funding and configuring an application are transactions signed by your wallet. The relayer never holds sponsor keys.</Notice>}
 
