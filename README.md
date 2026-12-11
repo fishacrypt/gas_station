@@ -26,6 +26,10 @@ See **[QMS Testnet Validation Record](docs/testnet-validation.md)** for deployed
 
 A limited manual source review and pre-audit checklist are available in **[Pre-Audit Security Review](docs/pre-audit-review.md)**. This is not an independent audit. Independent audit and deployed-bytecode/configuration verification remain release gates before mainnet use.
 
+## Reimbursement calibration
+
+The relayer compares actual receipt fees with on-chain vault reimbursements. See **[Reimbursement Formula and Receipt Reconciliation](docs/reimbursement-reconciliation.md)** for the formula, API queries, sample requirements, and calibration decision rules. Do not change the deployed overhead until a representative receipt sample has been analyzed.
+
 ## Tech stack
 
 Solidity 0.8.28 and Foundry, OpenZeppelin. Bun and TypeScript relayer with SQLite. React, Vite, Tailwind CSS, wagmi, viem and React Router for the web app. TypeScript SDK.
@@ -40,7 +44,7 @@ packages/shared/    chain config, EIP-712 types, API types
 packages/abi/       generated ABIs
 src/                web app (Vite root)
 docs/               architecture, security, integration, API, deployment,
-                    testnet validation, pre-audit review
+                    testnet validation, pre-audit review, reimbursement reconciliation
 ```
 
 ## Development
