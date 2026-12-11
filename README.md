@@ -16,6 +16,12 @@ Execution mode today: ERC-2771 trusted forwarder. ERC-4337 and EIP-7702 are plan
 
 Network: QMS Testnet, chain id 19480. Nothing is deployed by default. See `docs/deployment.md`.
 
+## QMS Testnet validation
+
+The deployed MVP has completed an end-to-end QMS Testnet exercise covering sponsor setup, session authorization, relayed execution, vault reimbursement reporting, and an exhausted-quota rejection.
+
+See **[QMS Testnet Validation Record](docs/testnet-validation.md)** for deployed contract addresses, transaction links, measured Playground values, the quota-exhaustion response, and test scope/limitations.
+
 ## Tech stack
 
 Solidity 0.8.28 and Foundry, OpenZeppelin. Bun and TypeScript relayer with SQLite. React, Vite, Tailwind CSS, wagmi, viem and React Router for the web app. TypeScript SDK.
@@ -29,7 +35,7 @@ packages/sdk/       @qms/gas-station
 packages/shared/    chain config, EIP-712 types, API types
 packages/abi/       generated ABIs
 src/                web app (Vite root)
-docs/               architecture, security, integration, API, deployment
+docs/               architecture, security, integration, API, deployment, testnet validation
 ```
 
 ## Development
