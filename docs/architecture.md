@@ -2,6 +2,27 @@
 
 QMS Gas Station is a set of contracts, a relayer and an SDK. The contracts are the security boundary. The relayer and the frontend are conveniences that can be replaced or bypassed without weakening any limit.
 
+## System overview
+
+```mermaid
+flowchart LR
+  U[User wallet / session key] -->|EIP-712 ForwardRequest| FE[QMS Gas frontend / SDK]
+  FE -->|signed request| R[Relayer API]
+  R -->|execute request; pays QMS gas| F[QMSForwarder]
+  F --> REG[SponsorRegistry]
+  F --> Q[QuotaGuard]
+  F --> S[SessionManager]
+  F --> V[SponsorVault]
+  F -->|ERC-2771 call with original sender context| APP[Recipient dApp]
+  APP -->|execution result| F
+  F -->|settle reimbursement| V
+  V -->|claimable relayer credit| R
+  R -->|receipt + finality monitoring| RPC[QMS Testnet RPC]
+  F -.->|events / transaction| EX[QMSScan]
+```
+
+The sponsor funds an application vault and configures policy. The relayer transports signed requests and pays transaction gas. The forwarder checks authorization and delegates enforcement to the protocol contracts. The contracts—not the frontend or relayer—enforce sponsorship permissions, session limits, quotas and vault accounting.
+
 ## Contracts (`contracts/`)
 
 | Contract | Responsibility |
@@ -30,7 +51,7 @@ Wiring is one-time and owner-only: `vault.setForwarder`, `quotaGuard.setConsumer
 
 A contract cannot see the gas of its own outer transaction. The forwarder therefore measures the inner call with `gasleft()` and adds a fixed `GAS_OVERHEAD` (200,000) for intrinsic gas, calldata, signature recovery and bookkeeping. This is an upper-bounded estimate, not the receipt cost. The relayer stores both numbers per request (`reimbursedWei` from the event, `relayerCostWei` from the receipt) and exposes their difference as `reconciliationDeltaWei`.
 
-On a local run, a warm request cost about 170k gas in total and the first request of a UTC day (cold quota storage) about 290k, so reimbursement was roughly 20 percent above cost on warm requests and 20 percent below on the first request of the day. Re-measure on QMS before relying on the constant.
+The captured QMS Testnet sample is recorded in [the reimbursement reconciliation note](./reimbursement-reconciliation.md) and the [testnet validation record](./testnet-validation.md). A single sample is not enough to establish a representative reimbursement rate. Do not tune the deployed constant from that sample alone.
 
 ## Session flow
 
