@@ -64,12 +64,16 @@ The Playground showed this finalized transaction:
 
 | Metric | Playground-reported value |
 | --- | ---: |
-| Relayer receipt fee | 0.0000187602 QMS |
-| Vault reimbursement | 0.0000231127 QMS |
-| Delta (receipt fee − reimbursement) | −0.0000043525 QMS |
+| Explorer receipt gas used | 170,548 |
+| Explorer effective gas price | 0.000000000110000015 QMS |
+| Explorer transaction fee | 0.00001876028255822 QMS |
+| Playground-reported vault reimbursement | 0.0000231127 QMS |
+| Delta (receipt fee − reimbursement) | −0.00000435241744178 QMS |
 | Reimbursement above receipt fee | ~23.2% |
 
-This is one sample. It is not enough to safely change the deployed contract's fixed overhead, and the Playground values have not been independently re-read from the raw receipt and event in this document. The 37,952 gas figure shown in the Playground is labelled quota consumed; it must not be assumed to be the outer transaction receipt's `gasUsed`.
+This is one sample. It is not enough to safely change the deployed contract's fixed overhead. The 37,952 gas figure shown in the Playground is labelled quota consumed; it must not be assumed to be the outer transaction receipt's `gasUsed`.
+
+The transaction explorer screenshot supplied during reconciliation shows status Success/Finalized, block 101232, receipt gas used 170,548, effective gas price 0.000000000110000015 QMS, and transaction fee 0.00001876028255822 QMS. The reimbursement value remains the Playground-reported 0.0000231127 QMS; the raw `ExecutedRequest.actualCost` event value has not yet been independently extracted. The delta above is therefore a comparison of an explorer-observed receipt fee with a Playground-reported reimbursement, not yet a fully event-verified reconciliation.
 
 ## 4. Calibration procedure
 
