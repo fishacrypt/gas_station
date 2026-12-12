@@ -20,11 +20,13 @@ Network: QMS Testnet, chain id 19480. Nothing is deployed by default. See `docs/
 
 The deployed MVP has completed an end-to-end QMS Testnet exercise covering sponsor setup, session authorization, relayed execution, vault reimbursement reporting, and an exhausted-quota rejection.
 
-See **[QMS Testnet Validation Record](docs/testnet-validation.md)** for deployed contract addresses, transaction links, measured Playground values, the quota-exhaustion response, and test scope/limitations.
+**All six deployed contracts are source-verified on QMSScan** using Solidity 0.8.28, Cancun EVM, optimizer enabled, and 200 optimizer runs.
+
+See **[QMS Testnet Validation Record](docs/testnet-validation.md)** for contract addresses and verification links, transaction evidence, measured Playground values, the quota-exhaustion response, and test scope/limitations.
 
 ## Security review status
 
-A limited manual source review and pre-audit checklist are available in **[Pre-Audit Security Review](docs/pre-audit-review.md)**. This is not an independent audit. Independent audit and deployed-bytecode/configuration verification remain release gates before mainnet use.
+A limited manual source review and pre-audit checklist are available in **[Pre-Audit Security Review](docs/pre-audit-review.md)**. This is not an independent audit. Independent security audit and broader release-readiness checks remain necessary before mainnet use.
 
 ## Reimbursement calibration
 
