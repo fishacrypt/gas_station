@@ -1,61 +1,67 @@
-# Deployment (QMS Testnet)
+# Deployment and Live Testnet Reference
 
-Nothing has been deployed by the build. Follow these steps with your own funded wallets.
+This document distinguishes the currently running QMS Testnet instance from the steps required to deploy a separate instance. The live addresses below describe the existing MVP; they are not deployment defaults.
 
-## 1. Environment
+## Current public instance
 
-Copy `.env.example` to `.env`. Set `DEPLOYER_PRIVATE_KEY`, `RELAYER_PRIVATE_KEY` (a different key), `QMS_RPC_URL`. Never commit `.env`.
-
-## 2. Contracts
-
-```bash
-forge build
-forge test
-PRIVATE_KEY=$DEPLOYER_PRIVATE_KEY forge script \
-  contracts/script/DeployQMSGasStation.s.sol:DeployQMSGasStation \
-  --rpc-url $QMS_RPC_URL --broadcast
-```
-
-The script refuses to run unless the chain id is 19480 (set `ALLOW_ANY_CHAIN=true` only for local chains). It deploys the five protocol contracts and the example counter, wires them, and prints every address. If you set `OWNER`, that address must call `acceptOwnership()` on all five administrative contracts.
-
-Copy the printed addresses into `.env` (both the server and the `VITE_` variables).
-
-Verification: QMSScan is the explorer. Whether it supports `forge verify-contract` is not verified here. If it exposes an Etherscan or Blockscout compatible API, use `forge verify-contract --verifier blockscout --verifier-url <api-url>`. Otherwise upload the standard JSON input from `contracts/out`.
-
-Export ABIs after any contract change: `bun run abi:export`.
-
-## 3. Fund the relayer
-
-Send QMS to the relayer address (printed on startup and by `GET /api/health`). It pays gas up front and recovers it through vault credits. Keep a float above `MIN_RELAYER_BALANCE_WEI`.
-
-## 4. Relayer (Railway)
-
-- Service root: repository root. Start command: `bun run server`.
-- Variables: `QMS_RPC_URL`, `QMS_CHAIN_ID`, `RELAYER_PRIVATE_KEY`, the five contract addresses, `DATABASE_URL`, `CORS_ORIGINS` (comma-separated exact frontend origins; do not use `*` in production), `TRUST_PROXY_HEADERS` (enable only if the hosting proxy overwrites `X-Forwarded-For`), and `PORT` (provided by Railway).
-- Attach a persistent volume and point `DATABASE_URL` at it (for example `/data/relayer.db`). Without one, request history is lost on redeploy.
-- Run exactly one instance.
-
-## 5. Frontend (Vercel)
-
-- Build command `bun run build`, output `dist`.
-- Variables: every `VITE_` entry from `.env.example`. Set `VITE_RELAYER_URL` to the Railway URL.
-- Add an SPA rewrite of all paths to `/index.html`.
-
-## 6. First application
-
-1. Sponsor Console: register, authorize the relayer, allow `GaslessCounter.increment()`, deposit, activate.
-2. Playground: connect a wallet that holds zero QMS, authorize a session, increment.
-3. Open the transaction hash on QMSScan.
-
-## Commands
-
-| Task | Command |
+| Component | Live resource |
 | --- | --- |
-| Install | `bun install` |
-| Frontend dev | `bun run dev` |
-| Relayer | `bun run server` |
-| Contracts build / test | `forge build` / `forge test` |
-| Local end-to-end | `bun run e2e:local` |
-| Lint and types | `bun run check` |
-| Frontend build | `bun run build` |
-| SDK build | `bun run sdk:build` |
+| Network | QMS Testnet, chain ID 19480 |
+| RPC | https://rpc.testnet.qms.finance |
+| Explorer | https://testnet.qmsscan.io |
+| Frontend | https://qmsgas.vercel.app/ |
+| Playground | https://qmsgas.vercel.app/playground |
+| Sponsor Console | https://qmsgas.vercel.app/sponsor |
+| Developer Portal | https://qmsgas.vercel.app/developers |
+| Relayer API | https://qms-gas-station-relayer.onrender.com |
+| Relayer health | https://qms-gas-station-relayer.onrender.com/api/health |
+
+### Deployed contracts
+
+| Contract | Address | QMSScan |
+| --- | --- | --- |
+| SponsorRegistry | `0x2d7dd38d2ce2ff1862ec1b62651db84eb4516251` | [Code](https://testnet.qmsscan.io/address/0x2d7dd38d2ce2ff1862ec1b62651db84eb4516251#code) |
+| SponsorVault | `0x8c2290caf7d833bc507e20a187c2443e07567926` | [Code](https://testnet.qmsscan.io/address/0x8c2290caf7d833bc507e20a187c2443e07567926#code) |
+| QuotaGuard | `0x1ac5f38a66cb0854f76c3564679538b71de3a0ff` | [Code](https://testnet.qmsscan.io/address/0x1ac5f38a66cb0854f76c3564679538b71de3a0ff#code) |
+| SessionManager | `0x974afdc4808fb75c2935e703b0243b69f0191568` | [Code](https://testnet.qmsscan.io/address/0x974afdc4808fb75c2935e703b0243b69f0191568#code) |
+| QMSForwarder | `0x42d840abd5960138bd96bfece9f61ec91e6d0e6f` | [Code](https://testnet.qmsscan.io/address/0x42d840abd5960138bd96bfece9f61ec91e6d0e6f#code) |
+| GaslessCounter | `0x998ca28a476c30acbf712a8efd7b2930630fe6cd` | [Code](https://testnet.qmsscan.io/address/0x998ca28a476c30acbf712a8efd7b2930630fe6cd#code) |
+
+All six contracts were reported as source-verified on QMSScan with Solidity 0.8.28, Cancun EVM, optimizer enabled, 200 runs. See [Testnet Validation](./testnet-validation.md).
+
+## Architecture and trust boundaries
+
+See [Architecture](./architecture.md) for the system diagram and request lifecycle.
+
+- **On-chain contracts:** authoritative enforcement for app status, relayer authorization, allowed calls, sessions, quotas, reservations and reimbursements.
+- **Relayer:** validates and simulates requests, submits transactions, pays QMS gas, monitors receipts and reports relay state. It must not be treated as the policy authority.
+- **Frontend and SDK:** sponsor/user interfaces and request construction. They do not replace contract checks.
+- **Hosting:** frontend is deployed on Vercel; the relayer is hosted on Render.
+
+## Reproduce a separate deployment
+
+Prerequisites: Bun, Foundry, a QMS Testnet deployer wallet, a separately funded relayer wallet, and hosting accounts for the frontend and relayer.
+
+1. Clone the repository and install dependencies: `bun install`.
+2. Copy `.env.example` to `.env`. Set the QMS Testnet RPC, chain ID 19480, deployer key and relayer key. Never commit secrets.
+3. Build and deploy contracts using the command in [Deployment](./deployment.md)'s contract section. Record the addresses printed by the script; do not reuse the live instance's addresses for a new deployment.
+4. Set the server contract address variables and start the relayer with `bun run server`. Fund its address with QMS for transaction fees.
+5. Deploy the frontend with `bun run build` and configure the documented `VITE_` variables to point to the new contracts and relayer URL.
+6. In the Sponsor Console, register an application, authorize the relayer, allow the intended recipient functions, deposit QMS and activate sponsorship.
+7. Authorize a restricted user session and execute a permitted call in the Playground. Save the resulting transaction hash and inspect it on QMSScan.
+
+For the exact environment variable list and commands, see the repository `.env.example`, [Deployment](./deployment.md) and [Integration Guide](./integration.md).
+
+## Operational notes
+
+- The current Render deployment is on the free compute tier. Do not assume persistent local disk or durable SQLite history across restarts/redeploys. Treat on-chain transactions and events as the durable evidence.
+- Run one relayer instance per signing key. The current in-process rate limiting and idempotency protections are not shared across replicas.
+- Monitor `/api/health`, relayer QMS balance, RPC connectivity and contract configuration. Health status is a live operational signal and may change.
+- Keep deployer/owner keys separate from the relayer key. Use multisig ownership for production deployments.
+- This is a QMS Testnet MVP, not a mainnet-ready audited service.
+
+## Evidence
+
+- [Testnet validation record](./testnet-validation.md)
+- [Pre-audit security review](./pre-audit-review.md)
+- [Reimbursement reconciliation](./reimbursement-reconciliation.md)
