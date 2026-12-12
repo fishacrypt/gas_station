@@ -16,21 +16,30 @@ Execution mode today: ERC-2771 trusted forwarder. ERC-4337 and EIP-7702 are plan
 
 Network: QMS Testnet, chain id 19480. Nothing is deployed by default. See `docs/deployment.md`.
 
-## QMS Testnet validation
+## Live QMS Testnet instance
+
+- **App:** https://qmsgas.vercel.app/
+- **Playground:** https://qmsgas.vercel.app/playground
+- **Sponsor Console:** https://qmsgas.vercel.app/sponsor
+- **Developer Portal:** https://qmsgas.vercel.app/developers
+- **Relayer health:** https://qms-gas-station-relayer.onrender.com/api/health
 
 The deployed MVP has completed an end-to-end QMS Testnet exercise covering sponsor setup, session authorization, relayed execution, vault reimbursement reporting, and an exhausted-quota rejection.
 
 **All six deployed contracts are source-verified on QMSScan** using Solidity 0.8.28, Cancun EVM, optimizer enabled, and 200 optimizer runs.
 
-See **[QMS Testnet Validation Record](docs/testnet-validation.md)** for contract addresses and verification links, transaction evidence, measured Playground values, the quota-exhaustion response, and test scope/limitations.
+- [QMS Testnet validation record](docs/testnet-validation.md) — contract addresses, verification links, transaction evidence and validation scope.
+- [Architecture](docs/architecture.md) — system diagram, contract responsibilities and request lifecycle.
+- [Live deployment and operations](docs/deployment.md) — current public endpoints, contract references and deployment notes.
+- [Gasless demo runbook](docs/demo-runbook.md) — concise reproduction steps and evidence checklist.
 
 ## Security review status
 
-A limited manual source review and pre-audit checklist are available in **[Pre-Audit Security Review](docs/pre-audit-review.md)**. This is not an independent audit. Independent security audit and broader release-readiness checks remain necessary before mainnet use.
+A limited manual source review and pre-audit checklist are available in [Pre-Audit Security Review](docs/pre-audit-review.md). This is not an independent audit. Independent security audit and broader release-readiness checks remain necessary before mainnet use. See also [Security](docs/security.md).
 
 ## Reimbursement calibration
 
-The relayer compares actual receipt fees with on-chain vault reimbursements. See **[Reimbursement Formula and Receipt Reconciliation](docs/reimbursement-reconciliation.md)** for the formula, API queries, sample requirements, and calibration decision rules. Do not change the deployed overhead until a representative receipt sample has been analyzed.
+The relayer compares actual receipt fees with on-chain vault reimbursements. See [Reimbursement Formula and Receipt Reconciliation](docs/reimbursement-reconciliation.md) for the formula, API queries, sample requirements, and calibration decision rules. Do not change the deployed overhead until a representative receipt sample has been analyzed.
 
 ## Tech stack
 
@@ -46,7 +55,8 @@ packages/shared/    chain config, EIP-712 types, API types
 packages/abi/       generated ABIs
 src/                web app (Vite root)
 docs/               architecture, security, integration, API, deployment,
-                    testnet validation, pre-audit review, reimbursement reconciliation
+                    testnet validation, demo runbook, pre-audit review,
+                    reimbursement reconciliation
 ```
 
 ## Development
